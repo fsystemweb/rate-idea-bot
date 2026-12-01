@@ -55,7 +55,7 @@ export async function commentAndRank(page: Page) {
     console.log(`Generating comment for: ${postTitle}`);
 
     const response = await openai.chat.completions.create({
-        model: 'gpt-5-nano',
+        model: 'gpt-6-luna',
         messages: [
             {
                 role: 'system',

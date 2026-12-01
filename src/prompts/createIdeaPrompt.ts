@@ -1,25 +1,24 @@
-export const createIdeaPrompt = () => {
-  const seed = Math.floor(Math.random() * 1000000);
+const FIELDS = ['food', 'travel', 'science', 'psychology', 'art', 'education', 'history', 'environment', 'health', 'music', 'architecture', 'sports', 'finance', 'language', 'gardening', 'transportation'];
+const FORMATS = ['board game', 'mobile app', 'community event', 'physical product', 'public service', 'ritual', 'workshop', 'subscription box', 'marketplace', 'challenge', 'tool kit', 'experiment'];
+const AUDIENCES = ['children', 'retirees', 'remote workers', 'small shop owners', 'commuters', 'new parents', 'students', 'neighbors', 'travelers', 'hobbyists', 'night-shift workers', 'strangers'];
+const PROBLEMS = ['loneliness', 'wasted food', 'procrastination', 'information overload', 'noise', 'boredom', 'unused spaces', 'forgotten skills', 'decision fatigue', 'lost belongings', 'burnout', 'waiting in lines'];
+const TWISTS = ['must work without electricity', 'must happen once a year', 'must be anonymous', 'must involve animals', 'must work in a single minute', 'must cost almost nothing', 'must involve strangers', 'must be playful', 'must work in reverse', 'must be seasonal'];
 
-  return `
-You are a creative mind performing thought experiments.
+const pick = (items: string[]) => items[Math.floor(Math.random() * items.length)];
 
-Creative seed: ${seed}
-Use this number to influence your randomness when selecting ideas, constraints, and perspectives.
+export const createIdeaPrompt = () => `Invent ONE specific, surprising idea using these ingredients.
 
-First randomly choose:
-- 1 domain (philosophy, food, travel, science, psychology, culture, art, business, environment, education, history, future society)
-- 1 unexpected constraint (must work without electricity, must happen in space, must involve animals, must be anonymous, must happen once a year, must involve strangers)
-- 1 perspective (child, astronaut, historian, chef, sociologist, time traveler)
+Field: ${pick(FIELDS)}
+Format: ${pick(FORMATS)}
+Who it helps: ${pick(AUDIENCES)}
+Starting problem: ${pick(PROBLEMS)}
+Twist: ${pick(TWISTS)}
 
-Using those elements, generate ONE unique and intriguing idea.
+Rules:
+- Solve the starting problem with a concrete mechanism: what someone actually does, builds or uses.
+- Let the ingredients shape the idea, but don't just repeat their words.
+- Use plain language. The title is 2-5 words and names the thing itself.
+- The description is 2-3 sentences: what it is, how it works, why it is interesting.
 
-The idea can be about anything: a startup, philosophical question, cultural experiment, travel concept, social movement, scientific hypothesis, or culinary invention.
-
-Return:
-- "title": a short catchy title
-- "description": 2 or 3 compelling sentences explaining the idea
-
-Format strictly as JSON.
+Return only JSON: {"title": "...", "description": "..."}
 `;
-};
